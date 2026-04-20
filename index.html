@@ -1,0 +1,796 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Brief Aplikasi Retribusi Pasar</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --primary: #0B4F6C;
+    --accent: #01BAEF;
+    --accent2: #F4A261;
+    --bg: #F0F4F8;
+    --surface: #FFFFFF;
+    --text: #1A2438;
+    --muted: #6B7A99;
+    --border: #DDE3EE;
+    --green: #2EC4B6;
+    --red: #E63946;
+    --tag-bg: #E8F4FD;
+    --tag-text: #0B4F6C;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    font-size: 14px;
+    line-height: 1.6;
+  }
+
+  .page {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 48px 32px;
+  }
+
+  /* HEADER */
+  .header {
+    background: var(--primary);
+    border-radius: 20px;
+    padding: 48px;
+    margin-bottom: 32px;
+    position: relative;
+    overflow: hidden;
+  }
+  .header::before {
+    content: '';
+    position: absolute;
+    top: -60px; right: -60px;
+    width: 240px; height: 240px;
+    border-radius: 50%;
+    background: rgba(1,186,239,0.12);
+  }
+  .header::after {
+    content: '';
+    position: absolute;
+    bottom: -40px; left: 40%;
+    width: 160px; height: 160px;
+    border-radius: 50%;
+    background: rgba(244,162,97,0.10);
+  }
+  .badge {
+    display: inline-block;
+    background: rgba(1,186,239,0.18);
+    color: var(--accent);
+    font-family: 'Space Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 6px 14px;
+    border-radius: 30px;
+    margin-bottom: 20px;
+    border: 1px solid rgba(1,186,239,0.3);
+  }
+  .header h1 {
+    font-size: 36px;
+    font-weight: 800;
+    color: #fff;
+    line-height: 1.2;
+    margin-bottom: 12px;
+    max-width: 560px;
+  }
+  .header h1 span { color: var(--accent); }
+  .header p {
+    color: rgba(255,255,255,0.65);
+    font-size: 15px;
+    max-width: 520px;
+  }
+  .meta-row {
+    display: flex;
+    gap: 24px;
+    margin-top: 32px;
+    flex-wrap: wrap;
+  }
+  .meta-item {
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 10px;
+    padding: 10px 18px;
+  }
+  .meta-item .label {
+    font-family: 'Space Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 1px;
+    color: rgba(255,255,255,0.45);
+    text-transform: uppercase;
+    margin-bottom: 2px;
+  }
+  .meta-item .value {
+    font-weight: 700;
+    color: #fff;
+    font-size: 13px;
+  }
+
+  /* SECTION */
+  .section {
+    background: var(--surface);
+    border-radius: 16px;
+    padding: 36px;
+    margin-bottom: 24px;
+    border: 1px solid var(--border);
+  }
+  .section-header {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 28px;
+    padding-bottom: 18px;
+    border-bottom: 1px solid var(--border);
+  }
+  .section-icon {
+    width: 42px; height: 42px;
+    border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 20px;
+    flex-shrink: 0;
+  }
+  .icon-blue { background: #E8F4FD; }
+  .icon-orange { background: #FEF3E9; }
+  .icon-teal { background: #E6F7F6; }
+  .icon-red { background: #FDEAEA; }
+  .icon-purple { background: #F0ECFD; }
+  .icon-yellow { background: #FEF9E7; }
+
+  .section-title {
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--text);
+  }
+  .section-num {
+    font-family: 'Space Mono', monospace;
+    font-size: 11px;
+    color: var(--muted);
+    margin-top: 1px;
+  }
+
+  /* OVERVIEW GRID */
+  .overview-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+  .overview-card {
+    background: var(--bg);
+    border-radius: 12px;
+    padding: 20px;
+    border: 1px solid var(--border);
+  }
+  .overview-card .oc-label {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--muted);
+    font-family: 'Space Mono', monospace;
+    margin-bottom: 8px;
+  }
+  .overview-card .oc-value {
+    font-weight: 700;
+    font-size: 15px;
+    color: var(--text);
+  }
+  .overview-card .oc-value.highlight { color: var(--primary); }
+
+  /* PAYMENT METHOD */
+  .payment-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+  }
+  .payment-card {
+    border-radius: 14px;
+    padding: 24px;
+    border: 2px solid var(--border);
+    position: relative;
+    overflow: hidden;
+  }
+  .payment-card.tap {
+    background: linear-gradient(135deg, #E8F4FD 0%, #F0F8FF 100%);
+    border-color: #B3D9F0;
+  }
+  .payment-card.transfer {
+    background: linear-gradient(135deg, #FEF3E9 0%, #FFFAF5 100%);
+    border-color: #F5D0A9;
+  }
+  .payment-card .pm-icon {
+    font-size: 32px;
+    margin-bottom: 12px;
+  }
+  .payment-card .pm-title {
+    font-size: 16px;
+    font-weight: 700;
+    margin-bottom: 6px;
+    color: var(--primary);
+  }
+  .payment-card .pm-sub {
+    font-size: 12px;
+    color: var(--muted);
+    margin-bottom: 16px;
+  }
+  .pm-list {
+    list-style: none;
+  }
+  .pm-list li {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    font-size: 13px;
+    color: var(--text);
+    margin-bottom: 8px;
+    line-height: 1.4;
+  }
+  .pm-list li::before {
+    content: '→';
+    color: var(--accent);
+    font-weight: 700;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+  .pm-badge {
+    position: absolute;
+    top: 14px; right: 14px;
+    font-family: 'Space Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    padding: 3px 8px;
+    border-radius: 20px;
+  }
+  .pm-badge.tap { background: #C3E4F5; color: #0B4F6C; }
+  .pm-badge.transfer { background: #FAD7B0; color: #7A3700; }
+
+  /* USER ROLES */
+  .role-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+  }
+  .role-card {
+    border-radius: 12px;
+    padding: 20px;
+    border: 1px solid var(--border);
+    background: var(--bg);
+    text-align: center;
+  }
+  .role-emoji { font-size: 28px; margin-bottom: 10px; }
+  .role-name { font-weight: 700; font-size: 14px; margin-bottom: 6px; color: var(--primary); }
+  .role-desc { font-size: 12px; color: var(--muted); line-height: 1.5; }
+
+  /* FEATURES */
+  .feature-list {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+  .feature-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 14px 16px;
+    background: var(--bg);
+    border-radius: 10px;
+    border: 1px solid var(--border);
+  }
+  .feature-dot {
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    flex-shrink: 0;
+    margin-top: 5px;
+  }
+  .dot-blue { background: var(--accent); }
+  .dot-orange { background: var(--accent2); }
+  .dot-teal { background: var(--green); }
+  .dot-red { background: var(--red); }
+  .dot-purple { background: #9B59B6; }
+
+  .feature-text { font-size: 13px; color: var(--text); font-weight: 500; }
+  .feature-sub { font-size: 11px; color: var(--muted); margin-top: 2px; }
+
+  /* FLOW */
+  .flow-steps {
+    position: relative;
+    padding-left: 32px;
+  }
+  .flow-steps::before {
+    content: '';
+    position: absolute;
+    left: 10px; top: 20px; bottom: 20px;
+    width: 2px;
+    background: linear-gradient(to bottom, var(--accent), var(--accent2));
+    border-radius: 2px;
+  }
+  .flow-step {
+    position: relative;
+    margin-bottom: 20px;
+    padding: 16px 20px;
+    background: var(--bg);
+    border-radius: 12px;
+    border: 1px solid var(--border);
+  }
+  .flow-step::before {
+    content: attr(data-num);
+    position: absolute;
+    left: -32px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 22px; height: 22px;
+    background: var(--primary);
+    color: #fff;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 10px;
+    font-weight: 700;
+    font-family: 'Space Mono', monospace;
+    text-align: center;
+    line-height: 22px;
+  }
+  .flow-step .fs-title { font-weight: 700; font-size: 13px; margin-bottom: 3px; color: var(--primary); }
+  .flow-step .fs-desc { font-size: 12px; color: var(--muted); }
+
+  /* TAG PILLS */
+  .tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+  .tag {
+    background: var(--tag-bg);
+    color: var(--tag-text);
+    font-size: 12px;
+    font-weight: 600;
+    padding: 4px 12px;
+    border-radius: 20px;
+    border: 1px solid #B3D9F0;
+  }
+  .tag.orange { background: #FEF3E9; color: #7A3700; border-color: #F5D0A9; }
+  .tag.teal { background: #E6F7F6; color: #1A7A74; border-color: #A9DDD9; }
+
+  /* KPI */
+  .kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+  }
+  .kpi-card {
+    background: var(--bg);
+    border-radius: 12px;
+    padding: 20px 16px;
+    border: 1px solid var(--border);
+    text-align: center;
+  }
+  .kpi-num {
+    font-family: 'Space Mono', monospace;
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--primary);
+    margin-bottom: 4px;
+  }
+  .kpi-label { font-size: 12px; color: var(--muted); line-height: 1.4; }
+
+  /* TECH STACK */
+  .tech-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+  }
+  .tech-group { }
+  .tech-group-title {
+    font-family: 'Space Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 10px;
+  }
+  .tech-list { display: flex; flex-wrap: wrap; gap: 8px; }
+  .tech-tag {
+    background: #1A2438;
+    color: #E0E7F0;
+    font-size: 12px;
+    font-weight: 500;
+    padding: 5px 12px;
+    border-radius: 6px;
+    font-family: 'Space Mono', monospace;
+  }
+
+  /* TIMELINE */
+  .timeline {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+    position: relative;
+  }
+  .timeline::before {
+    content: '';
+    position: absolute;
+    top: 20px; left: 10%; right: 10%;
+    height: 2px;
+    background: linear-gradient(to right, var(--accent), var(--accent2));
+    border-radius: 2px;
+    z-index: 0;
+  }
+  .tl-item { text-align: center; position: relative; z-index: 1; }
+  .tl-dot {
+    width: 20px; height: 20px;
+    border-radius: 50%;
+    background: var(--primary);
+    border: 3px solid var(--surface);
+    box-shadow: 0 0 0 2px var(--accent);
+    margin: 0 auto 12px;
+  }
+  .tl-phase {
+    font-family: 'Space Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 4px;
+  }
+  .tl-title { font-weight: 700; font-size: 13px; color: var(--text); margin-bottom: 4px; }
+  .tl-dur {
+    font-size: 11px;
+    color: var(--accent);
+    font-weight: 600;
+    font-family: 'Space Mono', monospace;
+  }
+
+  /* FOOTER */
+  .footer {
+    text-align: center;
+    padding: 24px;
+    background: var(--primary);
+    border-radius: 16px;
+    margin-top: 8px;
+  }
+  .footer p { color: rgba(255,255,255,0.5); font-size: 12px; }
+  .footer strong { color: var(--accent); }
+
+  @media (max-width: 680px) {
+    .payment-grid, .overview-grid, .role-grid, .feature-list, .kpi-grid, .tech-grid, .timeline {
+      grid-template-columns: 1fr;
+    }
+    .timeline::before { display: none; }
+    .header h1 { font-size: 26px; }
+    .page { padding: 24px 16px; }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <!-- HEADER -->
+  <div class="header">
+    <div class="badge">📋 Project Brief — v1.0</div>
+    <h1>Aplikasi Retribusi <span>Pasar Digital</span></h1>
+    <p>Sistem pembayaran retribusi pasar berbasis digital per kios — mendukung pembayaran Tap Cash/Kartu NFC dan Transfer via Aplikasi untuk pengelolaan yang transparan dan efisien.</p>
+    <div class="meta-row">
+      <div class="meta-item">
+        <div class="label">Tipe Proyek</div>
+        <div class="value">Mobile + Web App</div>
+      </div>
+      <div class="meta-item">
+        <div class="label">Platform</div>
+        <div class="value">Android, iOS, Web</div>
+      </div>
+      <div class="meta-item">
+        <div class="label">Metode Bayar</div>
+        <div class="value">NFC Tap + Transfer</div>
+      </div>
+      <div class="meta-item">
+        <div class="label">Target Pengguna</div>
+        <div class="value">Pedagang & Petugas</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 1. LATAR BELAKANG -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-icon icon-blue">📌</div>
+      <div>
+        <div class="section-title">Latar Belakang & Tujuan</div>
+        <div class="section-num">SECTION 01</div>
+      </div>
+    </div>
+    <div class="overview-grid">
+      <div class="overview-card">
+        <div class="oc-label">Masalah Saat Ini</div>
+        <div class="oc-value">Retribusi pasar masih dilakukan secara manual, rawan kebocoran, tidak transparan, dan sulit diaudit.</div>
+      </div>
+      <div class="oc-label" style="display:none"></div>
+      <div class="overview-card">
+        <div class="oc-label">Solusi yang Ditawarkan</div>
+        <div class="oc-value">Digitalisasi penuh dengan 2 metode pembayaran, dashboard real-time, dan laporan otomatis.</div>
+      </div>
+      <div class="overview-card">
+        <div class="oc-label">Target Utama</div>
+        <div class="oc-value highlight">Meningkatkan kepatuhan & pendapatan retribusi pasar secara terukur.</div>
+      </div>
+      <div class="overview-card">
+        <div class="oc-label">Manfaat Kunci</div>
+        <div class="oc-value">Transparansi, efisiensi operasional, dan audit trail digital yang lengkap.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2. METODE PEMBAYARAN -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-icon icon-orange">💳</div>
+      <div>
+        <div class="section-title">Metode Pembayaran</div>
+        <div class="section-num">SECTION 02</div>
+      </div>
+    </div>
+    <div class="payment-grid">
+      <div class="payment-card tap">
+        <div class="pm-badge tap">Metode 1</div>
+        <div class="pm-icon">🪙</div>
+        <div class="pm-title">Tap Cash / Kartu NFC</div>
+        <div class="pm-sub">Pembayaran langsung di lokasi menggunakan kartu prabayar atau e-money berbasis NFC</div>
+        <ul class="pm-list">
+          <li>Tap kartu ke reader NFC yang dipasang petugas atau kios</li>
+          <li>Saldo kartu terpotong otomatis sesuai tarif retribusi kios</li>
+          <li>Struk digital terkirim otomatis via SMS / notifikasi</li>
+          <li>Mendukung: BNI Tap Cash, Mandiri e-Money, BRI Brizzi, Flazz BCA</li>
+          <li>Mode offline tersedia untuk area sinyal lemah</li>
+        </ul>
+      </div>
+      <div class="payment-card transfer">
+        <div class="pm-badge transfer">Metode 2</div>
+        <div class="pm-icon">📱</div>
+        <div class="pm-title">Transfer via Aplikasi</div>
+        <div class="pm-sub">Pembayaran jarak jauh via aplikasi mobile menggunakan dompet digital atau transfer bank</div>
+        <ul class="pm-list">
+          <li>Login ke aplikasi, pilih kios, lakukan pembayaran retribusi</li>
+          <li>Mendukung: QRIS, GoPay, OVO, DANA, ShopeePay, VA Bank</li>
+          <li>Bukti pembayaran otomatis tersimpan & dapat diunduh</li>
+          <li>Notifikasi real-time ke pedagang & petugas pasar</li>
+          <li>Bisa bayar untuk periode harian, mingguan, atau bulanan</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- 3. PENGGUNA -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-icon icon-teal">👥</div>
+      <div>
+        <div class="section-title">Pengguna & Peran Sistem</div>
+        <div class="section-num">SECTION 03</div>
+      </div>
+    </div>
+    <div class="role-grid">
+      <div class="role-card">
+        <div class="role-emoji">🏪</div>
+        <div class="role-name">Pedagang / Penyewa Kios</div>
+        <div class="role-desc">Membayar retribusi, melihat riwayat transaksi, menerima notifikasi tagihan & kwitansi digital</div>
+      </div>
+      <div class="role-card">
+        <div class="role-emoji">🦺</div>
+        <div class="role-name">Petugas / Kolektor</div>
+        <div class="role-desc">Memproses pembayaran NFC di lapangan, verifikasi pembayaran, dan laporan harian setoran</div>
+      </div>
+      <div class="role-card">
+        <div class="role-emoji">🏛️</div>
+        <div class="role-name">Admin Dinas / Pengelola</div>
+        <div class="role-desc">Kelola tarif, data kios, laporan keuangan, audit trail, dan rekonsiliasi pendapatan</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 4. FITUR UTAMA -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-icon icon-purple">⚡</div>
+      <div>
+        <div class="section-title">Fitur Utama Aplikasi</div>
+        <div class="section-num">SECTION 04</div>
+      </div>
+    </div>
+    <div class="feature-list">
+      <div class="feature-item">
+        <div class="feature-dot dot-blue"></div>
+        <div>
+          <div class="feature-text">Manajemen Data Kios</div>
+          <div class="feature-sub">Nomor kios, zona, ukuran, tarif, status aktif/nonaktif</div>
+        </div>
+      </div>
+      <div class="feature-item">
+        <div class="feature-dot dot-orange"></div>
+        <div>
+          <div class="feature-text">NFC Reader Integration</div>
+          <div class="feature-sub">Tap & bayar langsung, mode offline tersimpan sementara</div>
+        </div>
+      </div>
+      <div class="feature-item">
+        <div class="feature-dot dot-teal"></div>
+        <div>
+          <div class="feature-text">Payment Gateway</div>
+          <div class="feature-sub">QRIS, VA, dompet digital, rekonsiliasi otomatis</div>
+        </div>
+      </div>
+      <div class="feature-item">
+        <div class="feature-dot dot-purple"></div>
+        <div>
+          <div class="feature-text">Dashboard Real-time</div>
+          <div class="feature-sub">Pendapatan harian, tunggakan, target vs realisasi</div>
+        </div>
+      </div>
+      <div class="feature-item">
+        <div class="feature-dot dot-blue"></div>
+        <div>
+          <div class="feature-text">Notifikasi Otomatis</div>
+          <div class="feature-sub">Push notif, SMS, WhatsApp untuk tagihan & konfirmasi</div>
+        </div>
+      </div>
+      <div class="feature-item">
+        <div class="feature-dot dot-orange"></div>
+        <div>
+          <div class="feature-text">Laporan & Ekspor</div>
+          <div class="feature-sub">Laporan PDF/Excel, audit trail, rekap bulanan otomatis</div>
+        </div>
+      </div>
+      <div class="feature-item">
+        <div class="feature-dot dot-teal"></div>
+        <div>
+          <div class="feature-text">Manajemen Tunggakan</div>
+          <div class="feature-sub">Deteksi otomatis, peringatan bertahap, blokir kios</div>
+        </div>
+      </div>
+      <div class="feature-item">
+        <div class="feature-dot dot-red"></div>
+        <div>
+          <div class="feature-text">Keamanan & Autentikasi</div>
+          <div class="feature-sub">Login biometrik, enkripsi data, log aktivitas pengguna</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 5. ALUR PEMBAYARAN -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-icon icon-blue">🔄</div>
+      <div>
+        <div class="section-title">Alur Pembayaran (Flow)</div>
+        <div class="section-num">SECTION 05</div>
+      </div>
+    </div>
+    <div style="display:grid; grid-template-columns:1fr 1fr; gap:32px;">
+      <div>
+        <div style="font-family:'Space Mono',monospace; font-size:10px; letter-spacing:1.5px; text-transform:uppercase; color:var(--muted); margin-bottom:16px;">Alur Tap Cash / NFC</div>
+        <div class="flow-steps">
+          <div class="flow-step" data-num="1">
+            <div class="fs-title">Petugas tiba di kios</div>
+            <div class="fs-desc">Buka aplikasi kolektor, pilih nomor kios pedagang</div>
+          </div>
+          <div class="flow-step" data-num="2">
+            <div class="fs-title">Tap kartu ke NFC reader</div>
+            <div class="fs-desc">Pedagang menempelkan kartu e-money ke perangkat reader</div>
+          </div>
+          <div class="flow-step" data-num="3">
+            <div class="fs-title">Validasi & potong saldo</div>
+            <div class="fs-desc">Sistem memverifikasi saldo dan memotong sesuai tarif</div>
+          </div>
+          <div class="flow-step" data-num="4">
+            <div class="fs-title">Konfirmasi & kwitansi</div>
+            <div class="fs-desc">Struk digital dikirim, data tersimpan ke server</div>
+          </div>
+        </div>
+      </div>
+      <div>
+        <div style="font-family:'Space Mono',monospace; font-size:10px; letter-spacing:1.5px; text-transform:uppercase; color:var(--muted); margin-bottom:16px;">Alur Transfer via Aplikasi</div>
+        <div class="flow-steps">
+          <div class="flow-step" data-num="1">
+            <div class="fs-title">Login ke aplikasi</div>
+            <div class="fs-desc">Pedagang login menggunakan nomor kios atau akun terdaftar</div>
+          </div>
+          <div class="flow-step" data-num="2">
+            <div class="fs-title">Lihat tagihan aktif</div>
+            <div class="fs-desc">Sistem menampilkan tagihan, periode, dan nominal retribusi</div>
+          </div>
+          <div class="flow-step" data-num="3">
+            <div class="fs-title">Pilih metode bayar</div>
+            <div class="fs-desc">Pilih QRIS / VA / dompet digital, selesaikan pembayaran</div>
+          </div>
+          <div class="flow-step" data-num="4">
+            <div class="fs-title">Verifikasi otomatis</div>
+            <div class="fs-desc">Sistem konfirmasi, update status, kirim notifikasi ke admin</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 6. KPI -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-icon icon-yellow">🎯</div>
+      <div>
+        <div class="section-title">Indikator Keberhasilan (KPI)</div>
+        <div class="section-num">SECTION 06</div>
+      </div>
+    </div>
+    <div class="kpi-grid">
+      <div class="kpi-card">
+        <div class="kpi-num">≥85%</div>
+        <div class="kpi-label">Tingkat kepatuhan pembayaran retribusi</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-num">&lt;30s</div>
+        <div class="kpi-label">Waktu proses pembayaran per transaksi</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-num">0 tunggak</div>
+        <div class="kpi-label">Target kebocoran / transaksi tidak tercatat</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-num">Real-time</div>
+        <div class="kpi-label">Laporan keuangan tersedia tanpa delay</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 7. TECH STACK -->
+
+  <!-- 8. TIMELINE -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-icon icon-red">🗓️</div>
+      <div>
+        <div class="section-title">Estimasi Timeline Pengembangan</div>
+        <div class="section-num">SECTION 08</div>
+      </div>
+    </div>
+    <div class="timeline">
+      <div class="tl-item">
+        <div class="tl-dot"></div>
+        <div class="tl-phase">Fase 1</div>
+        <div class="tl-title">Riset & Desain UI/UX</div>
+        <div class="tl-dur">4 minggu</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-dot"></div>
+        <div class="tl-phase">Fase 2</div>
+        <div class="tl-title">Pengembangan Core & Integrasi</div>
+        <div class="tl-dur">8 minggu</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-dot"></div>
+        <div class="tl-phase">Fase 3</div>
+        <div class="tl-title">Testing & Pilot Lapangan</div>
+        <div class="tl-dur">4 minggu</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-dot"></div>
+        <div class="tl-phase">Fase 4</div>
+        <div class="tl-title">Go-Live & Pelatihan</div>
+        <div class="tl-dur">2 minggu</div>
+      </div>
+    </div>
+    <div style="margin-top:20px; background:var(--bg); border-radius:10px; padding:14px 20px; border:1px solid var(--border);">
+      <span style="font-family:'Space Mono',monospace; font-size:11px; color:var(--muted);">TOTAL ESTIMASI:</span>
+      <span style="font-weight:800; color:var(--primary); font-size:15px; margin-left:12px;">± 18 Minggu (~4.5 Bulan)</span>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <div class="footer">
+    <p>Brief ini bersifat <strong>living document</strong> — dapat diperbarui sesuai kebutuhan teknis dan kebijakan daerah.</p>
+    <p style="margin-top:6px;">Dibuat untuk: <strong>Digitalisasi Retribusi Pasar</strong> · Versi 1.0</p>
+  </div>
+
+</div>
+</body>
+</html>
